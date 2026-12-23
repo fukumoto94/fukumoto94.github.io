@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucas Fukumoto, desenvolvedor Unity</title>
+<meta name="description" content="Portfólio de Lucas Fukumoto, desenvolvedor Unity com foco em gameplay, mobile e performance.">
+<meta property="og:title" content="Lucas Fukumoto, desenvolvedor Unity">
+<meta property="og:description" content="Jogos em Unity para jogar no navegador, com código aberto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fukumoto94.github.io/">
+<meta property="og:image" content="https://fukumoto94.github.io/media/runner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--night:#2a1030;--deep:#1d0a22;--coral:#ff6f52;--peach:#ffc6a3;--cyan:#4be3e0;--text:#fbeef0;--soft:#d9bfd3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.55 Rubik,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:clamp(24px,2.8vw,32px);line-height:1.1;font-weight:700;text-wrap:balance}
+.band{padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+[hidden]{display:none!important}
+
+#draft{background:var(--cyan);color:#08282b;font-size:15px;padding-block:10px}
+
+.hero{background:linear-gradient(#ff6f52,#ffc6a3 78%);color:var(--deep)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px}
+header strong{font-size:20px;font-weight:800;margin-right:auto}
+header a{font-weight:500;text-decoration:none;padding-block:10px}
+header a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+#lang{min-height:44px;padding:0 16px;border:2px solid var(--deep);border-radius:99px;background:none;font-weight:700}
+#lang:hover{background:var(--deep);color:var(--peach)}
+.intro{padding-block:clamp(16px,3vw,36px) 20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.intro p{font-size:18px;max-width:48ch}
+.stage{position:relative}
+canvas{display:block;width:100%;height:clamp(300px,46vh,440px);cursor:pointer}
+.panel{position:absolute;top:0;right:max(5vw,16px);width:290px;background:#383838;color:#e4e4e4;border-radius:6px;box-shadow:0 10px 0 #1d0a2255;font-size:14px;overflow:hidden}
+.panel h2{font-size:14px;font-weight:700;padding:9px 12px;background:#2b2b2b;line-height:1.3}
+.panel label{display:grid;grid-template-columns:1fr auto;padding:7px 12px 0}
+.panel output{font-variant-numeric:tabular-nums;color:var(--cyan)}
+.panel input{grid-column:1/-1;width:100%;height:26px;margin:0;accent-color:var(--cyan)}
+.panel button{width:calc(100% - 24px);margin:8px 12px 12px;min-height:36px;background:#585858;border:0;border-radius:4px}
+.panel button:hover{background:#6b6b6b}
+.keys{background:var(--deep);padding-block:14px}
+.keys .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:15px;color:var(--soft)}
+.pad{display:flex;gap:8px}
+.pad button{min-width:52px;height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--coral);color:var(--deep);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button:active{background:var(--peach)}
+#gems{margin-left:auto;color:var(--cyan);font-weight:700}
+
+#projects{padding-block:clamp(48px,7vw,96px)}
+#projects .lead{color:var(--soft);max-width:60ch;margin-top:12px}
+article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+article:nth-child(even) .art{order:2}
+.art{border-radius:18px;overflow:hidden;aspect-ratio:16/10}
+.art>*,.art img{display:block;width:100%;height:100%;object-fit:cover}
+.status{display:inline-block;background:var(--peach);color:var(--deep);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700;margin-bottom:14px}
+.status.done{background:var(--cyan)}
+article p{margin-top:12px}
+article ul{margin-top:16px;padding-left:20px}
+article li{margin-top:6px}
+article li::marker{color:var(--coral)}
+.tech{color:var(--soft);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--cyan);color:#08282b;font-weight:700;text-decoration:none}
+.links a:hover{background:#a5f5f2}
+
+#contact{background:var(--coral);color:var(--deep);padding-block:clamp(44px,6vw,80px)}
+#contact p{max-width:52ch;margin-top:12px;font-size:18px}
+#contact .links a{background:var(--deep);color:var(--peach)}
+footer{background:var(--deep);color:var(--soft);font-size:15px;padding-block:20px}
+
+@media(max-width:860px){
+ .intro,article{grid-template-columns:minmax(0,1fr)}
+ article:nth-child(even) .art{order:0}
+ canvas{height:300px}
+ header{column-gap:16px}
+ .panel{position:static;width:auto;border-radius:0;box-shadow:none;display:grid;grid-template-columns:1fr 1fr}
+ .panel h2,.panel button{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="draft" class="band" hidden><div class="wrap"></div></div>
+
+<section class="hero">
+  <div class="band"><div class="wrap">
+    <header>
+      <strong id="name"></strong>
+      <a href="#projects" data-t="navProjects"></a>
+      <a href="#contact" data-t="navContact"></a>
+      <button id="lang" type="button"></button>
+    </header>
+    <div class="intro"><h1 data-t="title"></h1><p data-t="intro"></p></div>
+  </div></div>
+  <div class="stage">
+    <canvas id="game" tabindex="0" role="application"></canvas>
+    <div class="panel">
+      <h2>Player Controller (Script)</h2>
+      <label><span data-t="height"></span><output id="o-h"></output><input id="h" type="range" min="1" max="4.5" step=".1"></label>
+      <label><span data-t="apex"></span><output id="o-t"></output><input id="t" type="range" min=".2" max=".8" step=".02"></label>
+      <label><span data-t="speed"></span><output id="o-s"></output><input id="s" type="range" min="2" max="12" step=".5"></label>
+      <label><span>Coyote time</span><output id="o-c"></output><input id="c" type="range" min="0" max=".4" step=".02"></label>
+      <button id="reset" type="button" data-t="reset"></button>
+    </div>
+  </div>
+  <div class="keys band"><div class="wrap">
+    <div class="pad"><button id="left" type="button">←</button><button id="right" type="button">→</button><button id="jump" type="button" data-t="jump"></button></div>
+    <span data-t="hint"></span><span id="gems" aria-live="polite"></span>
+  </div></div>
+</section>
+
+<main>
+  <section id="projects" class="band"><div class="wrap">
+    <h2 data-t="projects"></h2><p class="lead" data-t="lead"></p>
+    <div id="list"></div>
+  </div></section>
+  <section id="contact" class="band"><div class="wrap">
+    <h2 data-t="contact"></h2><p data-t="contactText"></p><div class="links" id="contacts"></div>
+  </div></section>
+</main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ============================================================
+   EDITE AQUI. Todo o conteúdo pessoal do site fica neste bloco.
+   ============================================================ */
+const PERFIL = {
+  nome: 'Lucas Fukumoto',
+  email: 'ltfukumoto@gmail.com',      // voce@exemplo.com
+  github: 'https://github.com/fukumoto94',     // https://github.com/usuario
+  linkedin: '',   // https://www.linkedin.com/in/usuario
+  itch: '',       // https://usuario.itch.io
+  curriculo: ''   // curriculo.pdf (coloque o arquivo nesta pasta)
+};
+
+/* Quando um projeto ficar pronto:
+   - troque  pronto: false  por  true  e apague  mostrar: false
+   - em midia, ponha um .mp4, .webp, .gif, .jpg ou .png (substitui a ilustração)
+   - em capa, uma imagem parada para quem desativou animações no aparelho
+   - preencha os links que existirem; os vazios não aparecem
+   - reescreva os textos contando o que VOCÊ fez e o que mediu            */
+const PROJETOS = [
+  { arte: 'phone', pronto: true, midia: 'media/runner.webp', capa: 'media/runner.jpg', jogar: 'runner/index.html', codigo: 'https://github.com/fukumoto94/sunset-runner', loja: '',
+    tec: 'Unity 6, C#, URP 2D, UI Toolkit, Input System, Unity Test Framework',
+    pt: { nome: 'Sunset Runner',
+      resumo: 'Um runner infinito para Android, controlado com um dedo. Toque para pular, segure para pular mais alto.',
+      itens: ['Regras em C# puro, separadas da engine', 'Teste automático que confere se todo par de trechos dá para passar', 'Pista com object pooling, sem criar objetos durante a corrida'] },
+    en: { nome: 'Sunset Runner',
+      resumo: 'An endless runner for Android, played with one finger. Tap to jump, hold to jump higher.',
+      itens: ['Rules in plain C#, kept apart from the engine', 'Automated test that checks every pair of track sections can be beaten', 'Pooled track, with no objects created during a run'] } },
+  { arte: 'arena', mostrar: false, pronto: false, midia: '', jogar: '', codigo: '', loja: '',
+    tec: 'Unity, C#, ScriptableObjects, NavMesh, Unity Test Framework',
+    pt: { nome: 'Combate com IA por estados',
+      resumo: 'Uma arena vista de cima, com inimigos que patrulham, perseguem e atacam.',
+      itens: ['Máquina de estados reutilizável entre inimigos', 'Armas e inimigos configurados por dados, sem mexer no código', 'Código aberto, com testes das regras de combate'] },
+    en: { nome: 'Combat with state-driven AI',
+      resumo: 'A top-down arena with enemies that patrol, chase and attack.',
+      itens: ['State machine reused across enemy types', 'Weapons and enemies set up as data, with no code changes', 'Open source, with tests for the combat rules'] } },
+  { arte: 'horde', mostrar: false, pronto: false, midia: '', jogar: '', codigo: '', loja: '',
+    tec: 'Unity, C#, Profiler, Job System, Burst, object pooling',
+    pt: { nome: 'Horda otimizada',
+      resumo: 'A mesma cena em duas versões, a ingênua e a otimizada, com milhares de inimigos.',
+      itens: ['Medições do Profiler antes e depois de cada mudança', 'Zero alocação por frame durante a partida', 'Texto curto explicando cada gargalo e a solução'] },
+    en: { nome: 'Optimized horde',
+      resumo: 'The same scene in two versions, naive and optimized, with thousands of enemies.',
+      itens: ['Profiler measurements before and after each change', 'Zero allocations per frame during play', 'A short write-up of each bottleneck and its fix'] } }
+];
+
+const TEXTOS = {
+  pt: { navProjects: 'Projetos', navContact: 'Contato', title: 'Desenvolvedor Unity de gameplay e mobile',
+    intro: 'Gosto de jogo que responde bem na mão. Mude os valores no Inspector e sinta a diferença no pulo.',
+    height: 'Altura do pulo', apex: 'Tempo até o ápice', speed: 'Velocidade', reset: 'Restaurar valores', jump: 'Pular',
+    hint: 'Clique na cena e use ← → e espaço, ou os botões.', gems: 'Cristais', apexLabel: 'ápice',
+    game: 'Fase de plataforma jogável. Setas movem, espaço pula.', left: 'Esquerda', right: 'Direita',
+    projects: 'Projetos', lead: 'Jogue no navegador ou veja como foi feito no código.',
+    planned: 'Planejado', done: 'Jogável', tech: 'Tecnologias', play: 'Jogar', code: 'Ver código', store: 'Ver na loja',
+    contact: 'Vamos conversar', contactText: 'Procuro uma vaga como desenvolvedor Unity. Me chame por aqui:',
+    cv: 'Currículo', mail: 'E-mail', other: 'EN', otherName: 'Switch to English', draft: 'Rascunho. Falta preencher: ', plannedLeft: 'projetos concluídos',
+    states: ['Patrulha', 'Perseguição', 'Ataque'] },
+  en: { navProjects: 'Projects', navContact: 'Contact', title: 'Unity developer for gameplay and mobile',
+    intro: 'I like games that feel right in your hands. Change the Inspector values and feel the jump change.',
+    height: 'Jump height', apex: 'Time to apex', speed: 'Speed', reset: 'Reset values', jump: 'Jump',
+    hint: 'Click the scene and use ← → and space, or the buttons.', gems: 'Crystals', apexLabel: 'apex',
+    game: 'Playable platformer level. Arrows move, space jumps.', left: 'Left', right: 'Right',
+    projects: 'Projects', lead: 'Play in the browser or see how it was made in the code.',
+    planned: 'Planned', done: 'Playable', tech: 'Technologies', play: 'Play', code: 'View code', store: 'View in store',
+    contact: 'Let’s talk', contactText: 'I’m looking for a job as a Unity developer. Reach me here:',
+    cv: 'Résumé', mail: 'Email', other: 'PT', otherName: 'Mudar para português', draft: 'Draft. Still missing: ', plannedLeft: 'finished projects',
+    states: ['Patrol', 'Chase', 'Attack'] }
+};
+/* ===================== fim do conteúdo ====================== */
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+let lang = 'pt';
+try { lang = localStorage.getItem('lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en'); } catch {}
+if (!TEXTOS[lang]) lang = 'pt';
+
+/* ---------- Ilustrações dos projetos ---------- */
+const slime = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="15" rx="21" ry="6" fill="#0003"/><path d="M-19 14C-22-22 22-22 19 14Z" fill="${c}"/><path d="M4-12C20-10 20 6 19 14H8C12 4 10-6 4-12Z" fill="#0002"/><circle cx="-6" cy="-1" r="3" fill="#1d0a22"/><circle cx="6" cy="-1" r="3" fill="#1d0a22"/></g>`;
+const hero = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="26" rx="20" ry="5" fill="#0003"/><rect x="-15" y="-22" width="30" height="46" rx="13" fill="#fff"/><path d="M4-22h-1c14 6 10 36 2 46 6 0 10-6 10-13v-20c0-7-5-13-11-13Z" fill="#d9e6ef"/><rect x="-7" y="-13" width="22" height="13" rx="6" fill="#1d0a22"/><path d="M-14 4q-16 2-22 12 12 0 22-4Z" fill="#ff6f52"/></g>`;
+const ART = {
+  phone: () => `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="400" fill="#0e7f8c"/><circle cx="500" cy="90" r="190" fill="#17949f"/><g transform="rotate(-9 320 200)"><rect x="66" y="82" width="520" height="262" rx="36" fill="#0004"/><rect x="56" y="64" width="520" height="262" rx="36" fill="#160819"/><rect x="58" y="66" width="516" height="258" rx="34" fill="none" stroke="#fff3" stroke-width="2"/><clipPath id="sc"><rect x="72" y="80" width="488" height="230" rx="22"/></clipPath><g clip-path="url(#sc)"><rect x="72" y="80" width="488" height="230" fill="#ffc6a3"/><circle cx="430" cy="160" r="44" fill="#fff1d6"/><path d="M72 230q70-80 150-20t150-20 190 10v120H72Z" fill="#f58d74"/><path d="M72 262q100-40 200-8t290-14v80H72Z" fill="#c44763"/><path d="M72 272h230v50H72ZM372 272h200v50H372Z" fill="#5a1c4d"/><path d="M72 272h230v9H72ZM372 272h200v9H372Z" fill="#ff6f52"/><path d="M262 238Q336 106 414 240" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/>${[[292,190],[336,162],[381,190]].map(([x,y])=>`<path d="M${x} ${y-12}l10 12-10 12-10-12Z" fill="#4be3e0"/><path d="M${x} ${y-12}l10 12-10 12Z" fill="#1fb3b5"/>`).join('')}${hero(232,240,1.15)}${slime(480,258,1,'#fff1d6')}<rect x="92" y="96" width="92" height="14" rx="7" fill="#fff8"/><rect x="92" y="96" width="60" height="14" rx="7" fill="#fff"/><rect x="516" y="94" width="7" height="22" rx="2" fill="#fff"/><rect x="529" y="94" width="7" height="22" rx="2" fill="#fff"/></g><circle cx="64" cy="195" r="4" fill="#3b2540"/></g></svg>`,
+  arena: s => `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="400" fill="#7d1d47"/><ellipse cx="320" cy="222" rx="290" ry="160" fill="#5d1238"/><ellipse cx="320" cy="210" rx="290" ry="160" fill="#a8325a"/><ellipse cx="320" cy="210" rx="225" ry="122" fill="#b8426a"/><path d="M130 120Q210 60 300 92" fill="none" stroke="#ffc6a3" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/><path d="M505 160L390 205" stroke="#ff9d80" stroke-width="4" stroke-dasharray="14 9"/><circle cx="215" cy="275" r="62" fill="#ff6f5255"/><path d="M272 182A78 78 0 0 1 392 268L364 250A48 48 0 0 0 292 196Z" fill="#fff"/><path d="M272 182A78 78 0 0 1 392 268L380 260A66 66 0 0 0 280 188Z" fill="#4be3e0"/>${hero(310,238,1.5)}${slime(130,130,1.5,'#ffc6a3')}${slime(520,152,1.5,'#ffc6a3')}${slime(215,272,1.7,'#ff6f52')}${[[130,s[0]],[520,s[1]]].map(([x,t])=>`<text x="${x}" y="88" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">${t}</text>`).join('')}<text x="215" y="330" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">${s[2]}</text></svg>`,
+  horde: () => { let o = ''; for (let r = 0; r < 11; r++) { const k = .35 + r * .085, n = Math.ceil(700 / (48 * k)); for (let i = 0; i < n; i++) { const x = i * 48 * k + (r % 2) * 24 * k - 10, y = 118 + r * r * 1.9 + r * 9 + ((i * 7 + r * 3) % 5) * 2; if (r > 6 && Math.abs(x - 320) < 95) continue; o += slime(x.toFixed(0), y.toFixed(0), k.toFixed(2), ['#ff8f73','#f2607a','#d9486f'][(i * 5 + r) % 3]); } } return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="400" fill="#ffc6a3"/><circle cx="320" cy="96" r="72" fill="#fff1d6"/><path d="M0 110q160-34 320-8t320-6v310H0Z" fill="#8f2a55"/>${o}<ellipse cx="320" cy="350" rx="92" ry="30" fill="#4be3e0" opacity=".45"/>${hero(320,318,1.6)}</svg>`; }
+};
+
+/* ---------- Textos e projetos ---------- */
+function render() {
+  const T = TEXTOS[lang];
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.title = PERFIL.nome + (lang === 'pt' ? ', desenvolvedor Unity' : ', Unity developer');
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[e.dataset.t]);
+  $('name').textContent = PERFIL.nome;
+  $('lang').textContent = T.other;
+  $('lang').setAttribute('aria-label', T.otherName);
+  $('lang').lang = lang === 'pt' ? 'en' : 'pt-BR';
+  $('game').setAttribute('aria-label', T.game);
+  $('left').setAttribute('aria-label', T.left);
+  $('right').setAttribute('aria-label', T.right);
+  $('foot').textContent = `${PERFIL.nome}, ${new Date().getFullYear()}`;
+  const shown = PROJETOS.filter(p => p.mostrar !== false);
+  $('list').innerHTML = shown.map(p => {
+    const c = p[lang];
+    const media = !p.midia ? ART[p.arte](T.states)
+      : /\.(mp4|webm)$/i.test(p.midia) ? `<video src="${p.midia}" controls muted loop playsinline preload="metadata" aria-label="${c.nome}"></video>`
+      : `<picture>${p.capa ? `<source media="(prefers-reduced-motion: reduce)" srcset="${p.capa}">` : ''}<img src="${p.midia}" alt="${c.nome}" loading="lazy"></picture>`;
+    const links = [[p.jogar, T.play], [p.codigo, T.code], [p.loja, T.store]].filter(l => l[0]);
+    return `<article><div class="art">${media}</div><div><span class="status ${p.pronto ? 'done' : ''}">${p.pronto ? T.done : T.planned}</span><h3>${c.nome}</h3><p>${c.resumo}</p><ul>${c.itens.map(i => `<li>${i}</li>`).join('')}</ul><p class="tech">${T.tech}: ${p.tec}</p>${links.length ? `<div class="links">${links.map(l => `<a href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a>`).join('')}</div>` : ''}</div></article>`;
+  }).join('');
+  const contacts = [[PERFIL.email && 'mailto:' + PERFIL.email, T.mail], [PERFIL.linkedin, 'LinkedIn'], [PERFIL.github, 'GitHub'], [PERFIL.itch, 'itch.io'], [PERFIL.curriculo, T.cv]];
+  $('contacts').innerHTML = contacts.filter(c => c[0]).map(c => `<a href="${c[0]}">${c[1]}</a>`).join('');
+  // A faixa de rascunho só aparece no seu computador, nunca no site publicado.
+  const local = ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+  const missing = contacts.filter(c => !c[0]).map(c => c[1]);
+  if (shown.some(p => !p.pronto)) missing.push(T.plannedLeft);
+  $('draft').hidden = !local || !missing.length;
+  $('draft').firstElementChild.textContent = T.draft + missing.join(', ') + '.';
+  showGems();
+}
+$('lang').onclick = () => { lang = lang === 'pt' ? 'en' : 'pt'; try { localStorage.setItem('lang', lang); } catch {} render(); };
+
+/* ---------- Fase jogável ---------- */
+const DEF = { h: 2.6, t: .38, s: 6.5, c: .1 }, V = { ...DEF }, BUFFER = .12, LEN = 46;
+const ground = [[-12, 25.5], [16, 7], [26.5, 8], [38, 20]];            // x, largura
+const plats = [[7, 1.9, 3], [10.8, 3.6, 2.6], [20, 2.1, 2.6], [23.6, 3.4, 2.6], [31, 2, 3], [35, 3.3, 2.4]]; // x, altura, largura
+const GEMS = [[8.5, 2.8], [12.1, 4.5], [14.7, 2.3], [21.3, 3], [24.9, 4.3], [32.5, 2.9], [36.2, 4.2]];
+const P = { x: 2.5, y: 0, vx: 0, vy: 0, on: true, air: 0, buf: 0, dir: 1, sq: 0 };
+const K = { left: 0, right: 0 }, got = new Set();
+const cv = $('game'), g = cv.getContext('2d');
+let W = 0, H = 0, U = 40, cam = 0, last = 0, clock = 0;
+
+function showGems() { $('gems').textContent = `${TEXTOS[lang].gems}: ${got.size}/${GEMS.length}`; }
+function syncPanel() {
+  for (const k in V) $(k).value = V[k];
+  $('o-h').textContent = V.h.toFixed(1) + ' m'; $('o-t').textContent = V.t.toFixed(2) + ' s';
+  $('o-s').textContent = V.s.toFixed(1) + ' m/s'; $('o-c').textContent = V.c.toFixed(2) + ' s';
+}
+for (const k in V) $(k).oninput = e => { V[k] = +e.target.value; syncPanel(); };
+$('reset').onclick = () => { Object.assign(V, DEF); syncPanel(); };
+
+function step(dt) {
+  // Altura e tempo até o ápice definem a gravidade e a velocidade inicial.
+  const grav = 2 * V.h / (V.t * V.t), v0 = 2 * V.h / V.t;
+  const want = (K.right - K.left) * V.s;
+  P.vx += (want - P.vx) * Math.min(1, dt * 14);
+  if (K.right !== K.left) P.dir = K.right ? 1 : -1;
+  P.x = Math.max(.5, Math.min(LEN, P.x + P.vx * dt));
+  P.air = P.on ? 0 : P.air + dt; P.buf -= dt; P.sq *= Math.exp(-dt * 12);
+  if (P.buf > 0 && P.vy <= 0 && (P.on || P.air <= V.c)) { P.vy = v0; P.on = false; P.buf = 0; P.air = 9; P.sq = -.25; }
+  const y0 = P.y, was = P.on;
+  if (!P.on) { P.y += P.vy * dt - .5 * grav * dt * dt; P.vy -= grav * dt; }
+  P.on = false;
+  if (P.vy <= 0) for (const [x, y, w] of [...ground.map(a => [a[0], 0, a[1]]), ...plats])
+    if (P.x > x - .25 && P.x < x + w + .25 && y0 >= y - .001 && P.y <= y + .001) { if (!was) P.sq = .22; P.y = y; P.vy = 0; P.on = true; break; }
+  if (P.y < -5) Object.assign(P, { x: Math.max(2.5, [...ground].reverse().find(a => a[0] < P.x - .5)[0] + 1), y: 0, vx: 0, vy: 0, on: true });
+  GEMS.forEach(([x, y], i) => { if (!got.has(i) && Math.hypot(P.x - x, P.y + .6 - y) < .85) { got.add(i); showGems(); } });
+}
+
+const rect = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+const round = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+function hills(par, base, amp, len, c) {
+  g.fillStyle = c; g.beginPath(); g.moveTo(0, H);
+  for (let x = 0; x <= W + 12; x += 12) { const q = (x + cam * U * par) / len; g.lineTo(x, base - amp * (Math.sin(q) + .5 * Math.sin(q * 2.3 + 1))); }
+  g.lineTo(W, H); g.fill();
+}
+function draw() {
+  const gy = H - 64, X = x => (x - cam) * U, Y = y => gy - y * U;
+  g.clearRect(0, 0, W, H);
+  g.fillStyle = '#fff1d6'; g.beginPath(); g.arc(W * .42 - cam * 3, H * .42, Math.min(84, H * .22), 0, 7); g.fill();
+  hills(.12, H * .66, 26, 190, '#fba488'); hills(.25, H * .76, 24, 130, '#ea7272'); hills(.45, H * .86, 16, 90, '#b9405f');
+  for (const [x, w] of ground) {
+    rect(X(x), gy, w * U, H, '#4a1845'); rect(X(x), gy, w * U, 9, '#ff6f52');
+    g.fillStyle = '#3a1138';
+    for (let i = 0; i < w; i += 2) g.fillRect(X(x + i + .3), gy + 22 + (i * 7 % 3) * 8, U * .9, 8);
+    rect(X(x + w) - 7, gy + 9, 7, H, '#3a1138');
+  }
+  for (const [x, y, w] of plats) { round(X(x), Y(y), w * U, 22, 7, '#4a1845'); round(X(x), Y(y), w * U, 9, 4, '#ff6f52'); }
+  // Trajetória prevista com os valores atuais
+  if (P.on) {
+    const v0 = 2 * V.h / V.t, gr = 2 * V.h / (V.t * V.t);
+    g.fillStyle = '#fff';
+    for (let i = 1; i <= 16; i++) { const q = V.t * 2 * i / 16; g.beginPath(); g.arc(X(P.x + P.dir * V.s * q), Y(P.y + .6 + v0 * q - .5 * gr * q * q), 3, 0, 7); g.fill(); }
+    const ax = X(P.x + P.dir * V.s * V.t), ay = Y(P.y + .6 + V.h);
+    g.strokeStyle = '#1d0a22'; g.lineWidth = 2; g.beginPath(); g.moveTo(ax, ay + 8); g.lineTo(ax, Y(P.y) - 2); g.stroke();
+    g.fillStyle = '#1d0a22'; g.font = '700 14px Rubik,sans-serif'; g.textAlign = 'center';
+    g.fillText(`${TEXTOS[lang].apexLabel} ${V.h.toFixed(1)} m`, ax, Math.max(14, ay - 12));
+  }
+  GEMS.forEach(([x, y], i) => {
+    if (got.has(i)) return;
+    const a = X(x), b = Y(y), r = U * .3;
+    for (const [s, c] of [[-1, '#4be3e0'], [1, '#149aa3']]) { g.fillStyle = c; g.beginPath(); g.moveTo(a, b - r * 1.25); g.lineTo(a + s * r, b); g.lineTo(a, b + r * 1.25); g.fill(); }
+  });
+  // Personagem
+  const run = P.on && Math.abs(P.vx) > .5 ? Math.sin(clock * 18) : 0;
+  g.save(); g.translate(X(P.x), Y(P.y)); g.scale(P.dir * (1 + P.sq), 1 - P.sq);
+  const u = U / 40;
+  g.fillStyle = '#ff6f52'; g.beginPath(); g.moveTo(-10 * u, -30 * u); g.quadraticCurveTo(-28 * u, (-30 - P.vx * P.dir) * u, (-32 - Math.abs(P.vx)) * u, (-16 + P.vy * .8) * u); g.quadraticCurveTo(-20 * u, -14 * u, -8 * u, -20 * u); g.fill();
+  round(-10 * u, (-9 + run * 3) * u, 8 * u, (9 - run * 3) * u, 3, '#1d0a22'); round(3 * u, (-9 - run * 3) * u, 8 * u, (9 + run * 3) * u, 3, '#1d0a22');
+  round(-14 * u, -48 * u, 28 * u, 42 * u, 12 * u, '#cddce6'); round(-14 * u, -48 * u, 23 * u, 42 * u, 11 * u, '#fff');
+  round(-4 * u, -40 * u, 19 * u, 12 * u, 6 * u, '#1d0a22'); round(5 * u, -37 * u, 6 * u, 3 * u, 1, '#4be3e0');
+  g.restore();
+}
+function frame(now) {
+  let dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt;
+  for (; dt > 0; dt -= 1 / 120) step(Math.min(dt, 1 / 120));
+  const view = W / U, wide = innerWidth > 860;
+  // No desktop o painel cobre a direita, então o jogador fica mais à esquerda.
+  const target = Math.max(0, P.x - view * (wide ? .32 : .35));
+  cam += (Math.min(target, LEN + 4 - view * (wide ? .6 : 1)) - cam) * .12; if (cam < 0) cam = 0;
+  draw();
+  if (visible) requestAnimationFrame(frame); else running = false;
+}
+let visible = false, running = false;
+const io = new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible && !running) { running = true; last = 0; requestAnimationFrame(frame); } });
+const ro = new ResizeObserver(() => {
+  const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; U = Math.min(46, H / 7.6);
+  cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw();
+});
+
+const MAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' }, JUMP = ['Space', 'ArrowUp', 'KeyW'];
+cv.onkeydown = e => {
+  if (MAP[e.code]) K[MAP[e.code]] = 1;
+  else if (JUMP.includes(e.code)) { if (!e.repeat) P.buf = BUFFER; }
+  else return;
+  e.preventDefault();
+};
+cv.onkeyup = e => { if (MAP[e.code]) K[MAP[e.code]] = 0; };
+cv.onblur = () => { K.left = K.right = 0; };
+cv.onpointerdown = () => cv.focus({ preventScroll: true });
+for (const k of ['left', 'right']) {
+  const b = $(k);
+  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); K[k] = 1; };
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => K[k] = 0;
+  b.onkeydown = e => { if (e.code === 'Space' || e.code === 'Enter') { K[k] = 1; e.preventDefault(); } };
+  b.onkeyup = b.onblur = () => K[k] = 0;
+}
+$('jump').onpointerdown = () => P.buf = BUFFER;
+$('jump').onkeydown = e => { if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat) { P.buf = BUFFER; e.preventDefault(); } };
+
+syncPanel(); render(); ro.observe(cv); io.observe(cv);
+}
+</script>
+</body>
+</html>
